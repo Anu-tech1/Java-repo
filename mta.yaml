@@ -1,0 +1,23 @@
+_schema-version: "3.1"
+ID: java-repo
+version: 1.0.0
+description: Java Spring Boot Hello World
+
+modules:
+  - name: java-repo
+    type: java
+    path: .
+    parameters:
+      buildpack: sap_java_buildpack_jakarta
+      memory: 512M
+      disk-quota: 512M
+      instances: 1
+    properties:
+      SPRING_PROFILES_ACTIVE: cloud
+      JBP_CONFIG_COMPONENTS: "jres: ['com.sap.xs.java.buildpack.jre.SAPMachineJRE']"
+      JBP_CONFIG_SAP_MACHINE_JRE: "{ version: 21.+ }"
+    build-parameters:
+      builder: custom
+      commands:
+        - mvn clean package -DskipTests=true
+      build-result: target/*.jar
